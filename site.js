@@ -124,8 +124,14 @@ document.addEventListener("change",function(e){
 });
 holder.addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(!b)return;var cart=getCart();cart.splice(+b.dataset.rm,1);setCart(cart);render()});
 
+// shipInfo : mode de livraison choisi et poids du colis, inscrits dans la commande PayPal (description et
+// « champ personnalisé ») pour préparer l'envoi Sendcloud depuis l'export PayPal (onglet Ventes du logiciel).
+function shipInfo(){var r=document.querySelector('input[name="ship"]:checked'),cart=getCart(),w=0;
+  cart.forEach(function(i){w+=(i.weight||0)*i.qty});
+  var lab=r&&r.parentNode?r.parentNode.textContent.replace(/\s+—.*$/,"").trim():"";
+  return {id:r?r.value:"",label:lab||"à définir",weight:w,desc:cart.map(function(i){return i.qty+" x "+i.name}).join(" ; ")}}
 function notifyOrder(d,cart,total){var h=window.ORDER_HOOK;if(!h)return;
-  try{var p=new URLSearchParams();p.set("orderId",(d&&d.id)||"");p.set("total",total.toFixed(2));
+  try{var p=new URLSearchParams(),si=shipInfo();p.set("orderId",(d&&d.id)||"");p.set("total",total.toFixed(2));p.set("ship",si.id);p.set("weight",String(si.weight));
     p.set("payer",(d&&d.payer&&d.payer.email_address)||"");
     p.set("items",cart.map(function(i){return i.id+"__"+i.qty}).join(","));
     p.set("names",cart.map(function(i){return i.qty+" x "+i.name}).join(" ; "));
@@ -139,7 +145,8 @@ function renderPaypal(total){
   window.paypal.Buttons({
     style:{layout:"vertical"},
     createOrder:function(data,actions){
-      var go=function(){return actions.order.create({purchase_units:[{amount:{value:total.toFixed(2),currency_code:"EUR"}}]})};
+      var go=function(){var o=shipInfo();return actions.order.create({purchase_units:[{amount:{value:total.toFixed(2),currency_code:"EUR"},
+        description:("Livraison : "+o.label+" – "+o.desc).slice(0,127),custom_id:("ec|"+o.id+"|"+o.weight).slice(0,127)}]})};
       if(!window.checkStock)return go();
       return window.checkStock().then(function(r){
         if(r.removed.length){render();msg.className="msg err";msg.textContent="Désolé, « "+r.removed.join(" », « ")+" » vient d'être vendu et a été retiré de votre panier.";throw new Error("stock")}
