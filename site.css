@@ -158,7 +158,7 @@ footer .visits img{vertical-align:middle;border-radius:4px}
 .revs{margin-top:22px}.revs h2{margin:0 0 .5rem}.rsum{margin:0 0 .6rem}.rst{color:#e0a800;letter-spacing:1px}.rst.big{font-size:1.25rem}
 .rlist{list-style:none;margin:0 0 .8rem;padding:0;display:grid;gap:10px}.rev{border-top:1px solid var(--line);padding-top:10px}.rev p{margin:.2rem 0}.rev small{color:var(--muted)}.retsy{font-style:italic}
 .rhome{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.rhome .rev{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}.rlink{font-weight:700}.rlink a{color:var(--link)}
-.rform summary{display:inline-block;list-style:none;cursor:pointer}.rform summary::-webkit-details-marker{display:none}.rform form{margin-top:12px}.rform input[type=text],.rform input[type=email],.rform textarea{width:100%;max-width:28rem}
+.rform summary{display:inline-block;list-style:none;cursor:pointer}.rform summary::-webkit-details-marker{display:none}.rform form{margin-top:12px}.rform input[type=text],.rform input[type=email],.rform textarea,.rform select{width:100%;max-width:28rem}.rform select{font:inherit;padding:8px;border-radius:8px}
 .rpick{border:0;padding:0;margin:0 0 .4rem;display:inline-flex;flex-direction:row-reverse;gap:2px}.rpick legend{font-weight:700;margin-bottom:2px}
 .rpick input{position:absolute;opacity:0;width:1px;height:1px}.rpick label{font-size:2rem;line-height:1;color:#ccc;cursor:pointer;padding:0 2px}
 .rpick input:checked~label,.rpick label:hover,.rpick label:hover~label{color:#e0a800}.rpick input:focus-visible+label{outline:2px solid var(--link);border-radius:4px}
