@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- site généré par Créateur de site : ne modifiez pas ce fichier à la main -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renoncer au contrat | EC Étincelles Créatives</title>
+<meta name="description" content="Exercer votre droit de rétractation auprès de EC Étincelles Créatives.">
+<meta property="og:site_name" content="EC Étincelles Créatives">
+<meta property="og:title" content="Renoncer au contrat">
+<meta property="og:description" content="Exercer votre droit de rétractation auprès de EC Étincelles Créatives.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://ec-etincelles-creatives.fr/retractation.html">
+<meta property="og:url" content="https://ec-etincelles-creatives.fr/retractation.html">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T5LBV39SDP"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-T5LBV39SDP');</script>
+<link rel="icon" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1796931635">
+<meta name="robots" content="noindex"></head>
+<body>
+<header class="site">
+<div class="bar"><div class="wrap">
+<a class="brand" href="index.html"><img class="logo" src="images/logo.jpg" alt="EC Étincelles Créatives"><span>EC Étincelles Créatives</span></a>
+<form class="find" role="search" action="boutique.html" method="get"><input id="q" name="q" type="search" placeholder="Rechercher un article" aria-label="Rechercher un article"><button type="submit" aria-label="Lancer la recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></form>
+</div></div>
+<nav class="nav" aria-label="Menu"><div class="wrap"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="panier.html">Panier <span id="navCartCount" class="cartcount hide">0</span></a><a href="page-livraison-et-retours.html">Livraison et retours</a><a href="page-conditions-generales-de-vente.html">Conditions générales de vente</a><a href="contact.html">Contact</a></div></nav>
+</header>
+<main class="wrap">
+<article class="box wd"><h1>Renoncer au contrat ici</h1>
+<p>Vous avez 14 jours à compter de la réception de votre commande pour vous rétracter, sans avoir à vous justifier. Remplissez ce formulaire, vérifiez, puis confirmez : vous recevrez un accusé de réception par e-mail.</p>
+<p class="rnote-help">Les articles personnalisés à votre demande (prénom, texte ou image gravés) ne peuvent pas faire l'objet d'une rétractation (article L. 221-28, 3° du Code de la consommation). Voir les <a href="page-conditions-generales-de-vente.html">conditions générales de vente</a>.</p>
+<form id="wform" novalidate>
+<div id="wStep1">
+<p><label for="wLast">Nom</label><br><input type="text" id="wLast" maxlength="60" autocomplete="family-name"></p>
+<p><label for="wFirst">Prénom</label><br><input type="text" id="wFirst" maxlength="60" autocomplete="given-name"></p>
+<p><label for="wOrder">Numéro de commande (reçu de PayPal) ou date de la commande</label><br><input type="text" id="wOrder" maxlength="80"></p>
+<p><label for="wItems">Article(s) concerné(s)</label><br><textarea id="wItems" rows="3" maxlength="600"></textarea></p>
+<p><label for="wMail">E-mail où recevoir l'accusé de réception</label><br><input type="email" id="wMail" maxlength="120" autocomplete="email"></p>
+<p><button class="btn" type="submit" id="wNext">Continuer</button></p>
+</div>
+<div id="wStep2" class="hide">
+<h2>Vérifiez votre demande</h2>
+<pre id="wRecap" class="wrecap"></pre>
+<p><button class="btn" type="button" id="wConfirm">Confirmer la rétractation</button> <button class="btn ghost" type="button" id="wBack">Modifier</button></p>
+</div>
+<p class="msg" id="wOut" role="status"></p>
+<p id="wDl" class="hide"><a class="btn ghost" id="wDlLink" download="retractation.txt" href="#">Télécharger le récapitulatif</a></p>
+</form>
+</article>
+<script>
+(function(){var C={"key":"032aebc2-7269-4e57-adad-da7773fdf290","mail":"ECETINCELLESCREATIVES@OUTLOOK.com","site":"EC Étincelles Créatives"},$=function(i){return document.getElementById(i)},out=$("wOut"),txt="";
+function say(t,ok){out.textContent=t;out.style.color=ok?"inherit":"#c0392b"}
+function v(i){return $(i).value.trim()}
+$("wform").addEventListener("submit",function(ev){ev.preventDefault();
+ if(!v("wLast")||!v("wFirst")||!v("wOrder")||!v("wItems")){say("Merci de remplir tous les champs.",false);return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("wMail"))){say("Merci d'indiquer un e-mail valide pour l'accusé de réception.",false);return}
+ txt="DÉCLARATION DE RÉTRACTATION\nÀ l'attention de "+C.site+"\n\nJe vous notifie par la présente ma rétractation du contrat portant sur la vente du ou des biens ci-dessous.\n\nNom : "+v("wLast")+"\nPrénom : "+v("wFirst")+"\nCommande : "+v("wOrder")+"\nArticle(s) : "+v("wItems")+"\nE-mail pour l'accusé de réception : "+v("wMail");
+ $("wRecap").textContent=txt;$("wStep1").classList.add("hide");$("wStep2").classList.remove("hide");say("",true)});
+$("wBack").addEventListener("click",function(){$("wStep2").classList.add("hide");$("wStep1").classList.remove("hide")});
+$("wConfirm").addEventListener("click",function(){var b=this,d=new Date(),when=d.toLocaleDateString("fr-FR")+" à "+d.toLocaleTimeString("fr-FR"),full=txt+"\n\nEnvoyée le "+when+" depuis le site.";
+ function done(){$("wStep2").classList.add("hide");$("wDlLink").href=URL.createObjectURL(new Blob([full],{type:"text/plain;charset=utf-8"}));$("wDl").classList.remove("hide");
+  say("Votre rétractation a bien été envoyée le "+when+". Vous allez recevoir un accusé de réception par e-mail à "+v("wMail")+". Gardez le récapitulatif ci-dessous.",true)}
+ if(!C.key){location.href="mailto:"+C.mail+"?subject="+encodeURIComponent("Rétractation – commande "+v("wOrder"))+"&body="+encodeURIComponent(full);done();return}
+ b.disabled=true;say("Envoi en cours…",true);
+ fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:C.key,subject:"RÉTRACTATION – commande "+v("wOrder"),from_name:v("wFirst")+" "+v("wLast"),name:v("wFirst")+" "+v("wLast"),email:v("wMail"),message:full+"\n\n→ Envoyer l'accusé de réception à "+v("wMail")+" (modèle dans les CGV)."})})
+ .then(function(x){return x.json()}).then(function(j){b.disabled=false;if(j&&j.success)done();else say("L'envoi a échoué. Écrivez-nous à "+(C.mail||"l'adresse de la page Contact")+" avec ces informations.",false)})
+ .catch(function(){b.disabled=false;say("L'envoi a échoué. Vérifiez votre connexion ou écrivez-nous à "+(C.mail||"l'adresse de la page Contact")+".",false)})});
+})();
+</script>
+</main>
+<footer><div class="wrap">
+<nav aria-label="Pied de page"><a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="panier.html">Panier</a><a href="page-livraison-et-retours.html">Livraison et retours</a><a href="page-conditions-generales-de-vente.html">Conditions générales de vente</a><a href="contact.html">Contact</a><a href="retractation.html">Renoncer au contrat ici</a></nav>
+<div><p class="visits"><img src="https://hits.sh/ec-etincelles-creatives.fr.svg?style=flat-square&label=visites&color=cba6f7" alt="Nombre de visites" loading="lazy" width="120" height="20"></p>
+</div>
+</div></footer>
+<script>window.SHOP_REPO="falken2009/EC-ETINCELLES-CREATIVES";</script>
+<script src="site.js?v=1796931635"></script>
+</body>
+</html>

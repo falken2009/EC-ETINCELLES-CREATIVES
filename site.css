@@ -163,3 +163,4 @@ footer .visits img{vertical-align:middle;border-radius:4px}
 .rpick input{position:absolute;opacity:0;width:1px;height:1px}.rpick label{font-size:2rem;line-height:1;color:#ccc;cursor:pointer;padding:0 2px}
 .rpick input:checked~label,.rpick label:hover,.rpick label:hover~label{color:#e0a800}.rpick input:focus-visible+label{outline:2px solid var(--link);border-radius:4px}
 .rnote-help{font-size:.85rem;color:var(--muted)}
+.wd input[type=text],.wd input[type=email],.wd textarea{width:100%;max-width:30rem}.wrecap{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;font:inherit;font-size:.92rem}
